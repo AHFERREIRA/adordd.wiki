@@ -25,3 +25,32 @@ To start using adordd:
 You are ready to go!
 
 Your comments and test results are most welcome!
+
+NOTES:
+The main problem is accurate record positioning.
+The only solution I could find is the table with a field AUTOINC HBRECNO.
+
+The code its already prepared to both situations but be advise that without this new field can't run exactly the same app code. The adordd can work also with bookmarks if supported otherwise absoluteposition.
+
+Please remember that changing index order and seeking more than one field in the expression will build a new recordset thus situations like described below are probably impossible without field HBRECNO.
+
+ex1
+
+nrec := recno() //actual recordset
+set order to anther order //new recordset
+go to nrec // only by pure luck it results because nrec refers to previous recordset.
+
+ex2
+
+nrec := recno() //actual recordset
+seek " 123" // index expression filed1 len(3) field2 len(5) 2 field in seek exp means new recordset with
+where clause.
+do while ....
+....
+skip
+enddo
+resetseek() //returning to previous recordset
+
+go to nreg //it might work if we save and restore previous set otherwise it not guaranteed.
+
+Besides this it seems that all navigation,relations, seek, find,adding records and updating through the recordset its close to an end. 
